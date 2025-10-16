@@ -1,0 +1,579 @@
+ <!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Книги и ресурсы по эмоциональному интеллекту</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap');
+        
+        body {
+            box-sizing: border-box;
+            font-family: 'Manrope', sans-serif;
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            color: #1a202c;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(45deg, #8b5cf6, #ec4899);
+            border-radius: 2px;
+        }
+
+        .main-title {
+            font-size: clamp(32px, 6vw, 48px);
+            font-weight: 800;
+            color: #013D85;
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+
+        .main-subtitle {
+            font-size: clamp(16px, 3vw, 20px);
+            color: #64748b;
+            font-weight: 400;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section {
+            margin-bottom: 80px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-icon {
+            font-size: 36px;
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .book-card {
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid rgba(139, 92, 246, 0.2);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .book-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(45deg, #8b5cf6, #ec4899);
+        }
+
+        .book-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(139, 92, 246, 0.4);
+            box-shadow: 0 25px 60px rgba(139, 92, 246, 0.2);
+        }
+
+        .book-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .book-author {
+            font-size: 18px;
+            font-weight: 700;
+            color: #8b5cf6;
+            margin-bottom: 10px;
+        }
+
+        .book-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 15px;
+            line-height: 1.3;
+            font-style: italic;
+        }
+
+        .book-description {
+            font-size: 16px;
+            color: #64748b;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .book-highlights {
+            background: rgba(139, 92, 246, 0.1);
+            border-radius: 12px;
+            padding: 15px;
+            font-size: 14px;
+            color: #374151;
+            font-style: italic;
+        }
+
+        .resources-section {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(34, 197, 94, 0.05) 100%);
+            border: 2px solid rgba(34, 197, 94, 0.2);
+            border-radius: 24px;
+            padding: 40px;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .resource-card {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 16px;
+            padding: 25px;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .resource-card:hover {
+            transform: scale(1.02);
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 10px 30px rgba(34, 197, 94, 0.15);
+        }
+
+        .resource-icon {
+            font-size: 32px;
+            flex-shrink: 0;
+            margin-top: 5px;
+        }
+
+        .resource-content {
+            flex: 1;
+        }
+
+        .resource-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 8px;
+        }
+
+        .resource-description {
+            font-size: 15px;
+            color: #64748b;
+            line-height: 1.4;
+        }
+
+        .tips-section {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(245, 158, 11, 0.05) 100%);
+            border: 2px solid rgba(245, 158, 11, 0.2);
+            border-radius: 24px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .tips-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .tip-item {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 16px;
+            padding: 25px;
+            text-align: left;
+            transition: all 0.3s ease;
+        }
+
+        .tip-item:hover {
+            transform: scale(1.02);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .tip-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #f59e0b;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tip-text {
+            font-size: 16px;
+            color: #374151;
+            line-height: 1.5;
+        }
+
+        .cta-section {
+            background: linear-gradient(45deg, #8b5cf6, #ec4899);
+            color: white;
+            border-radius: 24px;
+            padding: 50px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .cta-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .cta-text {
+            font-size: 18px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Анимации */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        .delay-5 { animation-delay: 0.5s; }
+        .delay-6 { animation-delay: 0.6s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 15px;
+            }
+            
+            .books-grid, .resources-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .resource-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .section-title {
+                font-size: 24px;
+                justify-content: center;
+            }
+        }
+
+        /* Плавная прокрутка */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Заголовок -->
+        <header class="header fade-in">
+            <h1 class="main-title">📚 Книги и ресурсы</h1>
+            <p class="main-subtitle">Для углубления знаний об эмоциональном интеллекте</p>
+        </header>
+
+        <!-- Основная литература -->
+        <section class="section">
+            <h2 class="section-title fade-in delay-1">
+                <span class="section-icon">📖</span>
+                Рекомендуемая литература
+            </h2>
+            
+            <div class="books-grid">
+                <div class="book-card fade-in delay-2">
+                    <span class="book-icon">🧠</span>
+                    <div class="book-author">Дэниел Гоулман</div>
+                    <div class="book-title">"Эмоциональный интеллект"</div>
+                    <div class="book-description">
+                        Основополагающая работа, которая ввела понятие EQ в массовое сознание. Гоулман объясняет, почему эмоциональный интеллект важнее IQ для успеха в жизни.
+                    </div>
+                    <div class="book-highlights">
+                        Ключевые темы: самоосознание, саморегуляция, мотивация, эмпатия, социальные навыки
+                    </div>
+                </div>
+
+                <div class="book-card fade-in delay-3">
+                    <span class="book-icon">💭</span>
+                    <div class="book-author">Марк Брэкетт</div>
+                    <div class="book-title">"Разреши себе чувствовать"</div>
+                    <div class="book-description">
+                        Практическое руководство по работе с эмоциями. Брэкетт предлагает метод RULER для развития эмоциональных навыков.
+                    </div>
+                    <div class="book-highlights">
+                        Метод RULER: Распознавание, Понимание, Называние, Выражение, Регулирование эмоций
+                    </div>
+                </div>
+
+                <div class="book-card fade-in delay-4">
+                    <span class="book-icon">🎯</span>
+                    <div class="book-author">Трэвис Брэдберри, Джин Гривз</div>
+                    <div class="book-title">"Эмоциональный интеллект 2.0"</div>
+                    <div class="book-description">
+                        Современный подход к развитию EQ с практическими стратегиями и тестами для самооценки. Включает 66 конкретных техник.
+                    </div>
+                    <div class="book-highlights">
+                        Четыре основных навыка: самосознание, самоуправление, социальная осведомленность, управление отношениями
+                    </div>
+                </div>
+
+                <div class="book-card fade-in delay-5">
+                    <span class="book-icon">🗣️</span>
+                    <div class="book-author">Карла Макларен</div>
+                    <div class="book-title">"Язык эмоций"</div>
+                    <div class="book-description">
+                        Глубокое исследование природы эмоций и их роли в нашей жизни. Макларен учит понимать послания каждой эмоции.
+                    </div>
+                    <div class="book-highlights">
+                        Уникальный подход: каждая эмоция несет важную информацию и имеет свою функцию
+                    </div>
+                </div>
+
+                <div class="book-card fade-in delay-6">
+                    <span class="book-icon">🌱</span>
+                    <div class="book-author">Сьюзан Дэвид</div>
+                    <div class="book-title">"Эмоциональная гибкость"</div>
+                    <div class="book-description">
+                        Как развить способность адаптироваться к изменениям и справляться с трудными эмоциями. Основано на исследованиях Гарварда.
+                    </div>
+                    <div class="book-highlights">
+                        Четыре шага: показать себя, отстраниться, идти вперед, двигаться дальше
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Дополнительные ресурсы -->
+        <section class="section">
+            <div class="resources-section fade-in delay-2">
+                <h2 class="section-title">
+                    <span class="section-icon">🎧</span>
+                    Дополнительные ресурсы
+                </h2>
+                
+                <div class="resources-grid">
+                    <div class="resource-card">
+                        <span class="resource-icon">🎙️</span>
+                        <div class="resource-content">
+                            <div class="resource-title">Подкасты о психологической устойчивости</div>
+                            <div class="resource-description">
+                                Регулярное прослушивание экспертных интервью и практических советов по развитию эмоциональной стабильности
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="resource-card">
+                        <span class="resource-icon">🎤</span>
+                        <div class="resource-content">
+                            <div class="resource-title">TED Talks Дэниела Гоулмана</div>
+                            <div class="resource-description">
+                                Вдохновляющие выступления основателя концепции EQ с практическими примерами и научными данными
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="resource-card">
+                        <span class="resource-icon">🎓</span>
+                        <div class="resource-content">
+                            <div class="resource-title">Лекции Yale "The Science of Well-Being"</div>
+                            <div class="resource-description">
+                                Научно обоснованный курс о счастье и благополучии, включающий модули по эмоциональному интеллекту
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="resource-card">
+                        <span class="resource-icon">📱</span>
+                        <div class="resource-content">
+                            <div class="resource-title">Мобильные приложения</div>
+                            <div class="resource-description">
+                                Headspace, Calm, Insight Timer для медитации и развития осознанности как основы EQ
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="resource-card">
+                        <span class="resource-icon">🔬</span>
+                        <div class="resource-content">
+                            <div class="resource-title">Научные журналы</div>
+                            <div class="resource-description">
+                                Journal of Emotional Intelligence, Applied Psychology для изучения последних исследований в области EQ
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="resource-card">
+                        <span class="resource-icon">👥</span>
+                        <div class="resource-content">
+                            <div class="resource-title">Онлайн-сообщества</div>
+                            <div class="resource-description">
+                                Форумы и группы для обмена опытом развития эмоционального интеллекта с единомышленниками
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Практические советы -->
+        <section class="section">
+            <div class="tips-section fade-in delay-3">
+                <h2 class="section-title">
+                    <span class="section-icon">💡</span>
+                    Как эффективно изучать EQ
+                </h2>
+                
+                <div class="tips-list">
+                    <div class="tip-item">
+                        <div class="tip-title">
+                            <span>📖</span>
+                            Читайте активно
+                        </div>
+                        <div class="tip-text">
+                            Ведите заметки, выделяйте ключевые идеи и сразу применяйте техники в реальных ситуациях. Теория без практики не работает.
+                        </div>
+                    </div>
+
+                    <div class="tip-item">
+                        <div class="tip-title">
+                            <span>🎯</span>
+                            Фокусируйтесь на одном навыке
+                        </div>
+                        <div class="tip-text">
+                            Не пытайтесь развивать все аспекты EQ одновременно. Выберите один навык (например, самоосознание) и работайте с ним 2-3 недели.
+                        </div>
+                    </div>
+
+                    <div class="tip-item">
+                        <div class="tip-title">
+                            <span>📝</span>
+                            Ведите эмоциональный дневник
+                        </div>
+                        <div class="tip-text">
+                            Записывайте 2-3 эмоциональные ситуации дня: что чувствовали, как реагировали, что можно было сделать по-другому.
+                        </div>
+                    </div>
+
+                    <div class="tip-item">
+                        <div class="tip-title">
+                            <span>🤝</span>
+                            Практикуйтесь с другими
+                        </div>
+                        <div class="tip-text">
+                            Обсуждайте прочитанное с коллегами или друзьями. Взгляд со стороны поможет увидеть слепые зоны в развитии EQ.
+                        </div>
+                    </div>
+
+                    <div class="tip-item">
+                        <div class="tip-title">
+                            <span>⏰</span>
+                            Будьте терпеливы
+                        </div>
+                        <div class="tip-text">
+                            Развитие эмоционального интеллекта — процесс длиною в жизнь. Первые результаты появятся через 3-4 недели регулярной практики.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Призыв к действию -->
+        <section class="cta-section fade-in delay-4">
+            <h2 class="cta-title">🚀 Начните свой путь развития EQ сегодня</h2>
+            <p class="cta-text">
+                Выберите одну книгу из списка и начните читать. Помните: знания без применения остаются просто информацией. 
+                Ваш эмоциональный интеллект растет только через практику в реальных ситуациях.
+            </p>
+        </section>
+    </div>
+
+    <script>
+        // Анимация появления элементов при скролле
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Наблюдаем за всеми элементами с классом fade-in
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Плавная анимация карточек при наведении
+        document.querySelectorAll('.book-card, .resource-card, .tip-item').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = card.classList.contains('book-card') ? 'translateY(-10px)' : 'scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = card.classList.contains('book-card') ? 'translateY(0)' : 'scale(1)';
+            });
+        });
+
+        // Логирование для отладки
+        console.log('Страница ресурсов по эмоциональному интеллекту загружена');
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98f6a666506ce4c3',t:'MTc2MDYwODIwNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
